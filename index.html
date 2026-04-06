@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumière Hair | 洗練された上質な美容室</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Lumière Hairは、最新の技術と心地よい空間を提供する洗練された美容室です。お客様一人ひとりに合わせた上質なスタイルをご提案します。">
+    <meta name="keywords" content="美容室, ヘアサロン, ヘアカット, オーガニックカラー, トリートメント, Lumière Hair">
+    <link rel="canonical" href="https://example.com/">
+    
+    <!-- OGP (Open Graph Protocol) -->
+    <meta property="og:title" content="Lumière Hair | 洗練された上質な美容室">
+    <meta property="og:description" content="最新の技術と心地よい空間を提供する洗練された美容室。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://example.com/">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1521590832167-7bfc17484d20?auto=format&fit=crop&w=1200&q=80">
+    
+    <!-- Preload Critical Assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BeautySalon",
+      "name": "Lumière Hair",
+      "image": "https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=1200&q=80",
+      "@id": "https://example.com/",
+      "url": "https://example.com/",
+      "telephone": "03-1234-5678",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "神宮前1-1-1",
+        "addressLocality": "渋谷区",
+        "addressRegion": "東京都",
+        "postalCode": "150-0001",
+        "addressCountry": "JP"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 35.6687,
+        "longitude": 139.7046
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "10:00",
+        "closes": "20:00"
+      },
+      "priceRange": "$$"
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4AF37',   /* ゴールド系 */
+                        secondary: '#F5E6D3', /* 薄いベージュ */
+                        accent: '#8B7355',    /* ブラウン系 */
+                        dark: '#1a1a1a',
+                        surface: '#ffffff'
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif JP"', 'serif'],
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    transitionTimingFunction: {
+                        'custom-ease': 'cubic-bezier(0.4, 0.0, 0.2, 1)',
+                    },
+                    spacing: {
+                        // 8px base grid is default in Tailwind (0.5rem)
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom CSS & Animations */
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: #333;
+            background-color: #fafafa;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-serif {
+            font-family: 'Noto Serif JP', serif;
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Masonry Layout */
+        .masonry {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 640px) { .masonry { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry { column-count: 3; } }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* 3D Card Effect */
+        .card-3d {
+            transition: transform 0.5s cubic-bezier(0.4, 0.0, 0.2, 1), box-shadow 0.5s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .card-3d:hover {
+            transform: translateY(-5px) rotateX(2deg) rotateY(-2deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* CTA Button Micro-interaction */
+        .btn-cta {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        .btn-cta::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: rgba(255,255,255,0.2);
+            transform: translate(-50%, -50%) scale(0);
+            border-radius: 50%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        .btn-cta:hover::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Parallax Background */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Form styling */
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+        .invalid { border-color: #ef4444 !important; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- ヘッダー / ナビゲーション -->
+    <header id="header" class="fixed w-full z-50 transition-all duration-500 ease-custom-ease py-4 px-6 md:px-12 bg-transparent text-white border-b border-transparent">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- ロゴ -->
+            <a href="#" class="font-serif text-2xl tracking-widest font-bold z-50 relative focus:outline-none focus:ring-2 focus:ring-primary rounded" aria-label="ホームページへ戻る">
+                Lumière
+            </a>
+
+            <!-- デスクトップナビゲーション -->
+            <nav aria-label="メインメニュー" class="hidden md:flex space-x-8 items-center font-sans text-sm tracking-widest">
+                <a href="#concept" class="hover:text-primary transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary rounded px-2 py-1">CONCEPT</a>
+                <a href="#menu" class="hover:text-primary transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary rounded px-2 py-1">MENU</a>
+                <a href="#gallery" class="hover:text-primary transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary rounded px-2 py-1">GALLERY</a>
+                <a href="#contact" class="btn-cta bg-primary text-white px-6 py-2.5 rounded-full hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">RESERVE</a>
+            </nav>
+
+            <!-- モバイルハンバーガーボタン -->
+            <button id="menu-btn" class="md:hidden z-50 relative w-8 h-8 flex flex-col justify-center items-center focus:outline-none focus:ring-2 focus:ring-primary rounded" aria-label="メニューを開く" aria-expanded="false">
+                <span class="bg-current block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm -translate-y-1.5"></span>
+                <span class="bg-current block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm my-0.5"></span>
+                <span class="bg-current block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm translate-y-1.5"></span>
+            </button>
+        </div>
+
+        <!-- モバイルメニュー -->
+        <div id="mobile-menu" class="fixed inset-0 bg-dark/95 backdrop-blur-md flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500 ease-custom-ease z-40">
+            <nav class="flex flex-col space-y-8 text-center text-white font-serif text-2xl tracking-widest">
+                <a href="#concept" class="mobile-link hover:text-primary transition-colors focus:outline-none">CONCEPT</a>
+                <a href="#menu" class="mobile-link hover:text-primary transition-colors focus:outline-none">MENU</a>
+                <a href="#gallery" class="mobile-link hover:text-primary transition-colors focus:outline-none">GALLERY</a>
+                <a href="#contact" class="mobile-link text-primary mt-4 focus:outline-none">RESERVE</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ヒーローセクション (フルスクリーン & パララックス) -->
+        <section class="relative h-screen flex items-center justify-center overflow-hidden">
+            <!-- 視差効果用背景画像 (WebPフォーマット想定のパラメータ付き) -->
+            <div id="hero-bg" class="absolute inset-0 w-full h-[120%] -top-[10%] bg-cover bg-center" 
+                 style="background-image: url('https://images.unsplash.com/photo-1521590832167-7bfc17484d20?auto=format&fit=crop&fm=webp&w=2000&q=80');">
+            </div>
+            <!-- オーバーレイ -->
+            <div class="absolute inset-0 bg-black/40"></div>
+            
+            <div class="relative z-10 text-center text-white px-4 flex flex-col items-center">
+                <p class="font-sans text-sm md:text-base tracking-[0.3em] mb-4 text-secondary uppercase animate-fade-in-up" style="animation: fadeInUp 1s ease-out;">Beauty & Relax</p>
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold mb-8 tracking-wider drop-shadow-lg" style="animation: fadeInUp 1.2s ease-out;">
+                    <span class="block mb-2">上質な艶と、</span>
+                    <span class="block">心からの癒しを。</span>
+                </h1>
+                <a href="#contact" class="btn-cta bg-primary text-white font-serif tracking-widest px-8 py-4 rounded-full text-lg shadow-[0_0_20px_rgba(212,175,55,0.4)] focus:outline-none focus:ring-4 focus:ring-primary/50 inline-flex items-center gap-2" style="animation: fadeInUp 1.4s ease-out;">
+                    RESERVE NOW <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+            </div>
+
+            <!-- スクロールインジケーター -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center text-white/70" style="animation: fadeIn 2s ease-out;">
+                <span class="text-xs tracking-widest font-sans mb-2">SCROLL</span>
+                <div class="w-[1px] h-12 bg-white/30 relative overflow-hidden">
+                    <div class="w-full h-1/2 bg-white absolute top-0 animate-scroll-down"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- コンセプトセクション -->
+        <section id="concept" class="py-24 md:py-32 bg-surface">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center gap-16">
+                    <div class="w-full md:w-1/2 reveal-left">
+                        <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&fm=webp&w=800&q=80" 
+                             alt="清潔感のあるサロンの内装" 
+                             class="rounded-lg shadow-xl w-full h-[500px] object-cover"
+                             loading="lazy"
+                             width="800" height="500">
+                    </div>
+                    <div class="w-full md:w-1/2 reveal">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="w-12 h-[1px] bg-primary"></span>
+                            <h2 class="text-primary font-sans tracking-[0.2em] text-sm font-semibold uppercase">Concept</h2>
+                        </div>
+                        <h3 class="font-serif text-3xl md:text-4xl leading-tight mb-8 text-dark">
+                            本来の美しさを引き出す、<br>
+                            あなただけの特別な時間
+                        </h3>
+                        <p class="font-sans text-gray-600 leading-relaxed mb-8">
+                            Lumière Hairは、日常の喧騒から離れ、ゆったりとした時間を過ごせるプライベートサロンです。
+                            経験豊富なスタイリストが、一人ひとりの骨格や髪質、ライフスタイルに合わせた最適なスタイルをご提案。
+                            厳選されたオーガニック薬剤を使用し、髪の健康と美しさを両立させます。
+                        </p>
+                        <a href="#about" class="text-accent font-serif hover:text-primary transition-colors inline-flex items-center gap-2 border-b border-accent pb-1">
+                            More about us <i class="fa-solid fa-angle-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- サービス/メニューセクション (3D Hover & Grid) -->
+        <section id="menu" class="py-24 md:py-32 bg-secondary/30 relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16 reveal">
+                    <p class="text-primary font-sans tracking-[0.2em] text-sm font-semibold uppercase mb-2">Our Services</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-dark">メニュー</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="card-3d bg-white p-8 rounded-xl border border-gray-100 reveal">
+                        <div class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center text-accent text-2xl mb-6">
+                            <i class="fa-solid fa-scissors"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl mb-4 text-dark">Cut</h3>
+                        <p class="text-gray-500 font-sans text-sm leading-relaxed mb-6">
+                            骨格補正を取り入れた似合わせカット。ご自宅での再現性を重視し、朝のスタイリングを楽にします。
+                        </p>
+                        <p class="font-serif text-xl text-primary">¥6,600<span class="text-sm text-gray-400">〜</span></p>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="card-3d bg-white p-8 rounded-xl border border-gray-100 reveal" style="transition-delay: 100ms;">
+                        <div class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center text-accent text-2xl mb-6">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl mb-4 text-dark">Color</h3>
+                        <p class="text-gray-500 font-sans text-sm leading-relaxed mb-6">
+                            頭皮と髪に優しいオーガニックカラー剤を使用。透明感のある艶やかな色味を実現します。
+                        </p>
+                        <p class="font-serif text-xl text-primary">¥8,800<span class="text-sm text-gray-400">〜</span></p>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="card-3d bg-white p-8 rounded-xl border border-gray-100 reveal" style="transition-delay: 200ms;">
+                        <div class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center text-accent text-2xl mb-6">
+                            <i class="fa-solid fa-spa"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl mb-4 text-dark">Treatment</h3>
+                        <p class="text-gray-500 font-sans text-sm leading-relaxed mb-6">
+                            髪の内部から補修するシステムトリートメント。芯から潤う極上の手触りをご体感ください。
+                        </p>
+                        <p class="font-serif text-xl text-primary">¥5,500<span class="text-sm text-gray-400">〜</span></p>
+                    </div>
+                </div>
+                
+                <div class="mt-16 text-center reveal">
+                    <a href="#" class="inline-block border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-3 rounded-full transition-colors duration-300 font-serif tracking-widest focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                        VIEW ALL MENU
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ギャラリーセクション (Masonry Layout & Lightbox) -->
+        <section id="gallery" class="py-24 md:py-32 bg-surface">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                    <div>
+                        <p class="text-primary font-sans tracking-[0.2em] text-sm font-semibold uppercase mb-2">Hair Styles</p>
+                        <h2 class="font-serif text-4xl md:text-5xl text-dark">ギャラリー</h2>
+                    </div>
+                    <div class="mt-6 md:mt-0 hidden sm:block">
+                        <button class="text-accent hover:text-primary transition-colors mr-4 font-sans focus:outline-none">All</button>
+                        <button class="text-gray-400 hover:text-primary transition-colors mr-4 font-sans focus:outline-none">Short</button>
+                        <button class="text-gray-400 hover:text-primary transition-colors font-sans focus:outline-none">Long</button>
+                    </div>
+                </div>
+
+                <!-- Masonry Grid -->
+                <div class="masonry reveal">
+                    <!-- Image 1 -->
+                    <div class="masonry-item relative group overflow-hidden rounded-lg cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&fm=webp&w=800&q=80', 'ナチュラルショート')">
+                        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&fm=webp&w=600&q=80" alt="ナチュラルショートヘア" class="w-full h-auto transition-transform duration-700 group-hover:scale-105" loading="lazy" width="600" height="800">
+                        <div class="absolute inset-0 bg-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-serif tracking-wider transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">View Style</span>
+                        </div>
+                    </div>
+                    <!-- Image 2 -->
+                    <div class="masonry-item relative group overflow-hidden rounded-lg cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&fm=webp&w=800&q=80', 'ふんわりボブ')">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&fm=webp&w=600&q=80" alt="ふんわりボブヘア" class="w-full h-auto transition-transform duration-700 group-hover:scale-105" loading="lazy" width="600" height="600">
+                        <div class="absolute inset-0 bg-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-serif tracking-wider transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">View Style</span>
+                        </div>
+                    </div>
+                    <!-- Image 3 -->
+                    <div class="masonry-item relative group overflow-hidden rounded-lg cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1620331311520-246422fd82f9?auto=format&fit=crop&fm=webp&w=800&q=80', 'ウェーブロング')">
+                        <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?auto=format&fit=crop&fm=webp&w=600&q=80" alt="ウェーブロングヘア" class="w-full h-auto transition-transform duration-700 group-hover:scale-105" loading="lazy" width="600" height="900">
+                        <div class="absolute inset-0 bg-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-serif tracking-wider transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">View Style</span>
+                        </div>
+                    </div>
+                    <!-- Image 4 -->
+                    <div class="masonry-item relative group overflow-hidden rounded-lg cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&fm=webp&w=800&q=80', 'カラーアレンジ')">
+                        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&fm=webp&w=600&q=80" alt="カラーアレンジ" class="w-full h-auto transition-transform duration-700 group-hover:scale-105" loading="lazy" width="600" height="400">
+                        <div class="absolute inset-0 bg-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-serif tracking-wider transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">View Style</span>
+                        </div>
+                    </div>
+                     <!-- Image 5 -->
+                     <div class="masonry-item relative group overflow-hidden rounded-lg cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1516975080661-4680fb8270c1?auto=format&fit=crop&fm=webp&w=800&q=80', 'リラックススタイル')">
+                        <img src="https://images.unsplash.com/photo-1516975080661-4680fb8270c1?auto=format&fit=crop&fm=webp&w=600&q=80" alt="リラックススタイル" class="w-full h-auto transition-transform duration-700 group-hover:scale-105" loading="lazy" width="600" height="700">
+                        <div class="absolute inset-0 bg-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-serif tracking-wider transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">View Style</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 予約・コンタクトフォーム (Validation & Modal) -->
+        <section id="contact" class="py-24 bg-dark text-white relative overflow-hidden">
+            <!-- 装飾的背景 -->
+            <div class="absolute -right-20 -top-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+            <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-accent/10 rounded-full blur-3xl"></div>
+
+            <div class="max-w-4xl mx-auto px-6 relative z-10">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="font-serif text-4xl md:text-5xl mb-4 text-primary">Reservation</h2>
+                    <p class="font-sans text-gray-400">ご予約・お問い合わせ</p>
+                </div>
+
+                <form id="reservation-form" class="bg-white/5 backdrop-blur-lg p-8 md:p-12 rounded-2xl border border-white/10 reveal" novalidate>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <!-- 名前 -->
+                        <div>
+                            <label for="name" class="block text-sm font-sans mb-2 text-gray-300">お名前 <span class="text-primary">*</span></label>
+                            <input type="text" id="name" name="name" required aria-required="true" 
+                                   class="w-full bg-dark/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none transition-colors"
+                                   placeholder="山田 花子">
+                            <span class="error-msg text-red-400 text-xs mt-1 hidden" id="name-error">お名前を入力してください。</span>
+                        </div>
+                        <!-- メール -->
+                        <div>
+                            <label for="email" class="block text-sm font-sans mb-2 text-gray-300">メールアドレス <span class="text-primary">*</span></label>
+                            <input type="email" id="email" name="email" required aria-required="true"
+                                   class="w-full bg-dark/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none transition-colors"
+                                   placeholder="mail@example.com">
+                            <span class="error-msg text-red-400 text-xs mt-1 hidden" id="email-error">有効なメールアドレスを入力してください。</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <!-- メニュー選択 -->
+                        <div>
+                            <label for="service" class="block text-sm font-sans mb-2 text-gray-300">ご希望メニュー</label>
+                            <select id="service" name="service" class="w-full bg-dark/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none appearance-none">
+                                <option value="cut">カット</option>
+                                <option value="color">カラー</option>
+                                <option value="perm">パーマ</option>
+                                <option value="treatment">トリートメント</option>
+                                <option value="consultation">相談して決めたい</option>
+                            </select>
+                        </div>
+                        <!-- 日付 -->
+                        <div>
+                            <label for="date" class="block text-sm font-sans mb-2 text-gray-300">ご希望日 <span class="text-primary">*</span></label>
+                            <input type="date" id="date" name="date" required aria-required="true"
+                                   class="w-full bg-dark/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none transition-colors [color-scheme:dark]">
+                            <span class="error-msg text-red-400 text-xs mt-1 hidden" id="date-error">ご希望日を選択してください。</span>
+                        </div>
+                    </div>
+
+                    <!-- メッセージ -->
+                    <div class="mb-8">
+                        <label for="message" class="block text-sm font-sans mb-2 text-gray-300">ご要望など</label>
+                        <textarea id="message" name="message" rows="4" 
+                                  class="w-full bg-dark/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none transition-colors resize-none"
+                                  placeholder="髪のお悩みやご希望のスタイルなどがあればご記入ください。"></textarea>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn-cta bg-primary text-white font-serif tracking-widest px-12 py-4 rounded-full w-full md:w-auto focus:outline-none focus:ring-4 focus:ring-primary/50">
+                            送信する
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-dark text-gray-400 py-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <a href="#" class="font-serif text-2xl tracking-widest font-bold text-white block mb-4">Lumière</a>
+                    <p class="font-sans text-sm leading-relaxed">
+                        洗練された技術と上質な空間で、<br>
+                        あなただけの美しさを引き出します。
+                    </p>
+                </div>
+                <!-- Info -->
+                <div class="font-sans text-sm">
+                    <h4 class="text-white font-serif text-lg mb-4">Information</h4>
+                    <p class="mb-2"><i class="fa-solid fa-location-dot w-5 text-primary"></i> 〒150-0001 東京都渋谷区神宮前1-1-1</p>
+                    <p class="mb-2"><i class="fa-solid fa-phone w-5 text-primary"></i> 03-1234-5678</p>
+                    <p class="mb-2"><i class="fa-solid fa-clock w-5 text-primary"></i> 10:00 - 20:00 (月曜定休)</p>
+                </div>
+                <!-- Social -->
+                <div>
+                    <h4 class="text-white font-serif text-lg mb-4">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center hover:bg-primary hover:border-primary hover:text-white transition-colors" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center hover:bg-primary hover:border-primary hover:text-white transition-colors" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center hover:bg-primary hover:border-primary hover:text-white transition-colors" aria-label="LINE">
+                            <i class="fa-brands fa-line text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center font-sans text-xs border-t border-gray-800 pt-8">
+                <p>&copy; 2026 Lumière Hair Salon. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[60] bg-dark/95 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300" aria-modal="true" role="dialog">
+        <button id="lightbox-close" class="absolute top-6 right-6 text-white text-3xl hover:text-primary transition-colors focus:outline-none" aria-label="閉じる">&times;</button>
+        <div class="max-w-4xl w-full px-4 relative">
+            <img id="lightbox-img" src="" alt="拡大画像" class="w-full max-h-[80vh] object-contain rounded shadow-2xl">
+            <p id="lightbox-caption" class="text-white text-center font-serif mt-4 text-lg tracking-wider"></p>
+        </div>
+    </div>
+
+    <!-- Success Modal (Form Submit) -->
+    <div id="success-modal" class="fixed inset-0 z-[60] bg-dark/80 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300" aria-modal="true" role="alertdialog">
+        <div class="bg-white p-8 md:p-12 rounded-2xl max-w-md w-[90%] text-center transform scale-95 transition-transform duration-300" id="success-modal-content">
+            <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-dark mb-4">ご予約を受け付けました</h3>
+            <p class="font-sans text-gray-600 mb-8 text-sm leading-relaxed">
+                ありがとうございます。内容を確認次第、担当者よりご連絡させていただきます。
+            </p>
+            <button id="close-success" class="bg-dark text-white px-8 py-3 rounded-full font-sans text-sm hover:bg-primary transition-colors focus:outline-none">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactions & Optimizations -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Navbar Scroll Effect (Sticky Header)
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('bg-dark/95', 'backdrop-blur-md', 'shadow-md', 'py-3');
+                    header.classList.remove('bg-transparent', 'py-4');
+                } else {
+                    header.classList.add('bg-transparent', 'py-4');
+                    header.classList.remove('bg-dark/95', 'backdrop-blur-md', 'shadow-md', 'py-3');
+                }
+            }, { passive: true });
+
+            // 2. Mobile Menu Toggle
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            let isMenuOpen = false;
+
+            function toggleMenu() {
+                isMenuOpen = !isMenuOpen;
+                const spans = menuBtn.querySelectorAll('span');
+                
+                if (isMenuOpen) {
+                    mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                    menuBtn.setAttribute('aria-expanded', 'true');
+                    // Hamburger to X animation
+                    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                    spans[1].style.opacity = '0';
+                    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+                } else {
+                    mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                    // X to Hamburger animation
+                    spans[0].style.transform = 'translateY(-6px)';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'translateY(6px)';
+                }
+            }
+
+            menuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (isMenuOpen) toggleMenu();
+                });
+            });
+
+            // 3. Scroll Reveal Animation using Intersection Observer
+            const revealElements = document.querySelectorAll('.reveal, .reveal-left');
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // 一度発火したら監視を解除（パフォーマンス）
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => revealOnScroll.observe(el));
+
+            // 4. Parallax Effect (Hero Background)
+            const heroBg = document.getElementById('hero-bg');
+            let ticking = false;
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const scrolled = window.pageYOffset;
+                        // ヒーローセクションが見えている範囲内のみ計算
+                        if (scrolled < window.innerHeight) {
+                            heroBg.style.transform = `translateY(${scrolled * 0.4}px)`;
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            // 5. Form Validation & Submission
+            const form = document.getElementById('reservation-form');
+            const successModal = document.getElementById('success-modal');
+            const successContent = document.getElementById('success-modal-content');
+            const closeSuccessBtn = document.getElementById('close-success');
+
+            const showError = (input, errorId) => {
+                input.classList.add('invalid');
+                document.getElementById(errorId).classList.remove('hidden');
+            };
+            const clearError = (input, errorId) => {
+                input.classList.remove('invalid');
+                document.getElementById(errorId).classList.add('hidden');
+            };
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                // Simple validation
+                const name = document.getElementById('name');
+                if (!name.value.trim()) { showError(name, 'name-error'); isValid = false; } 
+                else { clearError(name, 'name-error'); }
+
+                const email = document.getElementById('email');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.value)) { showError(email, 'email-error'); isValid = false; } 
+                else { clearError(email, 'email-error'); }
+
+                const date = document.getElementById('date');
+                if (!date.value) { showError(date, 'date-error'); isValid = false; } 
+                else { clearError(date, 'date-error'); }
+
+                if (isValid) {
+                    // モーダル表示
+                    successModal.classList.remove('opacity-0', 'pointer-events-none');
+                    setTimeout(() => {
+                        successContent.classList.remove('scale-95');
+                        successContent.classList.add('scale-100');
+                    }, 10);
+                    form.reset(); // フォームクリア
+                }
+            });
+
+            // モーダルを閉じる処理
+            const closeSuccessModal = () => {
+                successContent.classList.remove('scale-100');
+                successContent.classList.add('scale-95');
+                setTimeout(() => {
+                    successModal.classList.add('opacity-0', 'pointer-events-none');
+                }, 300);
+            };
+            closeSuccessBtn.addEventListener('click', closeSuccessModal);
+            successModal.addEventListener('click', (e) => {
+                if (e.target === successModal) closeSuccessModal();
+            });
+
+            // 6. Lightbox Functionality
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            window.openLightbox = (src, caption) => {
+                lightboxImg.src = src;
+                lightboxCaption.textContent = caption;
+                lightbox.classList.remove('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = 'hidden'; // 背景スクロール無効
+            };
+
+            const closeLightboxHandler = () => {
+                lightbox.classList.add('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = '';
+                // アニメーション完了後にソースをクリア
+                setTimeout(() => { lightboxImg.src = ''; }, 300);
+            };
+
+            lightboxClose.addEventListener('click', closeLightboxHandler);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightboxHandler();
+            });
+            // ESCキーで閉じる (Accessibility)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (!lightbox.classList.contains('opacity-0')) closeLightboxHandler();
+                    if (!successModal.classList.contains('opacity-0')) closeSuccessModal();
+                }
+            });
+        });
+
+        // Keyframe Animations definition inline
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeInUp {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            @keyframes scroll-down {
+                0% { transform: translateY(-100%); }
+                50% { transform: translateY(100%); }
+                100% { transform: translateY(100%); }
+            }
+            .animate-scroll-down {
+                animation: scroll-down 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
